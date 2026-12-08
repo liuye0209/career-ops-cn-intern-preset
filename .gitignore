@@ -1,0 +1,21 @@
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local personal files (never commit private career data into this preset repo)
+cv.md
+article-digest.md
+*.pdf
+*.docx
+.env
+.env.*
+local/

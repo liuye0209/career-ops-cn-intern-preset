@@ -1,0 +1,100 @@
+# Career-Ops 个人配置文件（国内技术实习生本土化配置）
+# 用户层文件：系统更新不会覆盖此文件。
+# 事实来源红线：未提供的个人信息均保留 TODO 占位符，请待录入 cv.md 时按真实情况补填，严禁编造。
+
+candidate:
+  full_name: "TODO: 填写真实姓名"
+  # 可选：简历顶部副标题，建议待录入 cv.md 后按投递岗位微调，切勿夸大职级
+  # title: "Software Engineering / AI Engineering Intern"
+  email: "TODO: 填写常用联系邮箱"
+  phone: "TODO: 填写常用手机号（选填）"
+  # 用于国内求职邮件联系块，如无需暴露可留空
+  wechat: "TODO: 填写微信号（选填，留空则不输出）"
+  location: "TODO: 填写当前所在城市（如 北京 / 上海 / 深圳 / 杭州）"
+  linkedin: ""
+  portfolio_url: "TODO: 填写个人主页或作品集链接（无则留空）"
+  github: "TODO: 填写 GitHub 主页（如 github.com/your-handle）"
+  twitter: ""
+  # 国内技术岗默认无照片简洁版；如需在特定模板中使用再填写本地路径
+  photo: ""
+  photo_style: rounded
+  # 说明：实习生定位不启用全职工作年限过滤，因此暂不设置 years_of_experience
+
+target_roles:
+  # 核心目标方向：国内技术实习（软件研发 / AI 工程）
+  primary:
+    - "Software Engineering Intern"
+    - "AI Engineering Intern"
+    - "后端 / 全栈研发实习生"
+    - "AI 应用 / Agent 工程实习生"
+  # 角色画像，用于配合 modes/_profile.md 的实习生评分与匹配策略
+  archetypes:
+    - name: "Software Engineering Intern"
+      level: "Intern"
+      fit: "primary"
+    - name: "AI Engineering / Agent Systems Intern"
+      level: "Intern"
+      fit: "primary"
+    - name: "Developer Tools / Platform Engineering Intern"
+      level: "Intern"
+      fit: "secondary"
+    - name: "Full-Stack / Frontend Engineering Intern"
+      level: "Intern"
+      fit: "adjacent"
+
+narrative:
+  # 以下叙事与佐证待正式录入 cv.md 后再按一手事实补全，当前仅保留占位符
+  headline: "TODO: 一句话个人技术定位（须严格来源于 cv.md）"
+  exit_story: "TODO: 在校技术成长主线与工程落地方向（须严格来源于 cv.md）"
+  superpowers:
+    - "TODO: 核心工程能力 1（如真实负责过的模块、开源实践或核心技术栈）"
+    - "TODO: 核心工程能力 2（待录入 cv.md 后补全）"
+    - "TODO: 核心工程能力 3（待录入 cv.md 后补全）"
+  # 可验证项目 / 开源贡献锚点：录入 cv.md 后按以下结构补充，勿虚构指标
+  # - name: "项目或开源仓库名"
+  #   url: "https://github.com/..."
+  #   hero_metric: "可公开验证的具体结果或贡献"
+  proof_points: []
+
+compensation:
+  target_range: "TODO: 填写期望实习日薪区间（如 300-500 RMB/天）"
+  currency: "CNY"
+  minimum: "TODO: 填写可接受最低日薪底线（RMB/天）"
+  location_flexibility: "TODO: 填写到岗偏好（目标城市、每周可实习天数、预计实习时长、是否接受远程）"
+
+location:
+  country: "China"
+  city: "TODO: 填写期望实习城市（如 北京 / 上海 / 深圳 / 杭州）"
+  timezone: "Asia/Shanghai"
+  visa_status: "中国大陆在校生，国内实习无需工作签证赞助"
+  authorized_in: ["China"]
+  needs_sponsorship: false
+
+language:
+  # 输出语言：使用官方合法 ISO 代码 zh-CN（同时启用中文 PDF 排版与 CJK 断行规则）
+  output: zh-CN
+  # 语言与模式目录解耦：此处刻意保持未设置，默认加载系统根目录 modes/，不破坏系统默认模式加载。
+  # 如后续投递国内全职社招岗需要五险一金/竞业/试用期等词表，再按需启用：
+  # modes_dir: modes/zh
+  # 或多市场并行：
+  # modes_dir: [modes, modes/zh]
+
+# 评估模型档位：economy | standard | premium
+spend_tier: standard
+
+# 国内投递统一默认 A4 纸张尺寸
+page_format: "a4"
+
+cv:
+  output_format: "html"
+  # 内置克制风中文技术简历模板（templates/cv-template.zh-minimal.html）
+  template: "zh-minimal"
+  # 实习生简历严格控制在一页内
+  max_pages: 1
+
+# 国内平台开场白硬字数预算（BOSS直聘 / 牛客打招呼上限 150 字）
+outreach:
+  greeting_max_chars: 150
+
+# 仅对达到 4.0 / 5.0 投递门槛的高分岗位自动触发定制简历 PDF 生成
+auto_pdf_score_threshold: 4.0
