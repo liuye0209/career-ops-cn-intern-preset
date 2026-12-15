@@ -9,10 +9,31 @@ English | [简体中文](./README.zh-CN.md)
 
 A zero-intrusion **4-file user-layer preset** adapting [career-ops](https://github.com/career-ops-hq/career-ops) for China mainland tech internships (SWE / AI Engineering / Tooling / Full-Stack)—without modifying any upstream system scripts, templates, or core mode definitions.
 
-<!-- Workflow Preview — Recommended Screenshots to Add (docs/screenshots/):
-- [ ] intern-score-report.png: Sample anonymized evaluation report showing re-weighted intern scoring (`>= 4.0` recommendation vs `< 3.5` grunt-work redline warning)
-- [ ] outreach-snippet.png: Example auto-generated 120–150 Chinese character BOSS Zhipin / Nowcoder greeting message paired with A4 single-page `zh-minimal` resume output
--->
+## Workflow & Scoring Preview
+
+```mermaid
+flowchart LR
+    A["JD Input (Pasted / CN ATS / Western ATS)"] --> B["modes/_custom.md (ATS Exemption & Block G Check)"]
+    B --> C["modes/_profile.md (Intern Re-Weighted 5D Scoring)"]
+    C -->|"score >= 4.0"| D["config/profile.yml + voice-dna.md (A4 1-Page zh-minimal PDF + <=150-Char Greeting)"]
+    C -->|"3.5 - 3.9"| E["Manual Review / Skip by Default"]
+    C -->|"< 3.5 (Grunt-Work Redline)"| F["Do Not Apply (Warn & Explain)"]
+    D --> G["Human Confirmation Required Before Any Submission"]
+```
+
+### Sample Evaluation Comparison (Real Preset Fields)
+
+Illustrative anonymized comparison using the exact five evaluation dimensions in `preset/modes/_profile.md` and thresholds in `preset/config/profile.yml`:
+
+| Field / Dimension | High-Fit Core Engineering Intern | Low-Value Grunt-Work Role (Capped) |
+| :--- | :--- | :--- |
+| **`target_roles.archetypes`** | `AI Engineering / Agent Systems Intern` (`primary`) | Generic "AI Intern" (manual labeling / no repo access) |
+| **`Match con CV`** | Stack + merged open-source PRs match daily tasks; YoE penalty exempted | Low engineering overlap; repetitive manual tasks |
+| **`North Star alignment`** | Core module ownership + Mentor + Code Review | Pure outsourcing / no production commit access |
+| **`Comp`** | Daily rate (`CNY/day`) + housing/meal subsidy + return-offer path | Unspecified or below `compensation.minimum` |
+| **`Cultural signals`** | On-site 4–5 days/week (normal for CN intern; not penalized) | High overtime with no engineering mentorship |
+| **`Red flags`** | None (`Block G` clear) | Triggers anti-grunt-work redline (`cap < 3.5`) |
+| **Overall Score & Action** | **`4.4 / 5.0`** (`>= auto_pdf_score_threshold: 4.0`) → Generate A4 1-page `zh-minimal` PDF + `<= 150`-char greeting | **`2.8 / 5.0`** (`< 3.5`) → Skip & flag low growth value |
 
 ## Why & Key Features
 
@@ -93,7 +114,6 @@ cp career-ops-cn-intern-preset/preset/voice-dna.md "$CAREER_OPS_DIR/voice-dna.md
 
 ## Roadmap
 
-- Add anonymized evaluation report and A4 `zh-minimal` PDF preview screenshots under `docs/screenshots/`.
 - Track upstream `career-ops` `DATA_CONTRACT.md` schema updates to keep all 4 user-layer files compatible.
 
 ## Credits & License

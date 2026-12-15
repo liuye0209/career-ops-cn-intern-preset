@@ -9,10 +9,31 @@
 
 面向中国大陆技术实习生（软件研发 / AI 工程 / 工具链 / 全栈）的 [career-ops](https://github.com/career-ops-hq/career-ops) **零侵入 4 文件用户层预设配置**。不修改上游任何系统层脚本、模式定义或模板文件，使 `career-ops` 原生适配国内技术实习评分标准、国内招聘渠道核验习惯、A4 一页中文简历交付与 BOSS直聘 / 牛客开场白工作流。
 
-<!-- 效果预览 — 建议补充的截图清单（docs/screenshots/）：
-- [ ] intern-score-report.png：脱敏后的岗位评估报告截图（展示实习生权重重加权高分推荐与 `< 3.5` 打杂红线劝退）
-- [ ] outreach-snippet.png：A4 一页 `zh-minimal` 脱敏简历预览 + 自动生成的 120~150 字 BOSS直聘 / 牛客开场白示例
--->
+## 工作流与评分示例
+
+```mermaid
+flowchart LR
+    A["JD 输入（手动粘贴 / 国内招聘页 / 海外 ATS）"] --> B["modes/_custom.md（国内核验豁免 & Block G 风险检查）"]
+    B --> C["modes/_profile.md（实习生五维重加权评分）"]
+    C -->|"综合评分 >= 4.0"| D["config/profile.yml + voice-dna.md（A4 一页 zh-minimal PDF + <=150 字开场白）"]
+    C -->|"3.5 - 3.9"| E["默认跳过 / 人工复核"]
+    C -->|"< 3.5（低质打杂红线）"| F["明确劝退（标注风险原因）"]
+    D --> G["任何投递与发消息均须人工逐项确认"]
+```
+
+### 评分字段对照示例（脱敏示意）
+
+以下示例严格对应 `preset/modes/_profile.md` 五维度评估框架与 `preset/config/profile.yml` 门禁字段：
+
+| 评估维度 / 配置字段 | 高匹配核心研发实习岗 | 低质打杂岗（触发红线封顶） |
+| :--- | :--- | :--- |
+| **`target_roles.archetypes`** | `AI Engineering / Agent Systems Intern`（`primary`） | 泛化"AI 实习生"（纯人工数据标注 / 无代码库提交权） |
+| **`Match con CV`** | 核心技术栈与可核验开源 PR 高度重合，豁免全职 YoE 压分 | 与工程开发重合度低，以重复性手工操作为主 |
+| **`North Star alignment`** | 参与核心模块开发，具备明确 Mentor 与 Code Review 机制 | 外包驻场式消耗，无核心代码提交与技术沉淀 |
+| **`Comp`** | 税前日薪（`CNY`/天）+ 房餐补 + 转正考核路径清晰 | 无薪或低于 `compensation.minimum` 且缺乏技术回报 |
+| **`Cultural signals`** | 每周线下到岗 4–5 天（符合国内实习常态，不判红线） | 强制高强度加班且放养无指导 |
+| **`Red flags`** | 无（通过 `Block G` 风险检查） | 触发防打杂红线（综合分强制压至 `3.5` 以下） |
+| **综合评分与触发动作** | **`4.4 / 5.0`**（达到 `auto_pdf_score_threshold: 4.0`）→ 输出 A4 一页 `zh-minimal` 简历 + `<= 150` 字开场白 | **`2.8 / 5.0`**（`< 3.5`）→ 劝退不投递并列出降分依据 |
 
 ## 核心痛点与规则摘要
 
@@ -104,7 +125,6 @@ cp career-ops-cn-intern-preset/preset/voice-dna.md "$CAREER_OPS_DIR/voice-dna.md
 
 ## 路线图
 
-- 在 `docs/screenshots/` 下补充脱敏后的岗位评分报告与 A4 中文简历输出示例截图。
 - 持续同步上游 `career-ops` 的 `DATA_CONTRACT.md` 字段变更。
 
 ## 致谢与许可
