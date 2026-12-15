@@ -9,11 +9,10 @@ English | [简体中文](./README.zh-CN.md)
 
 A zero-intrusion **4-file user-layer preset** adapting [career-ops](https://github.com/career-ops-hq/career-ops) for China mainland tech internships (SWE / AI Engineering / Tooling / Full-Stack)—without modifying any upstream system scripts, templates, or core mode definitions.
 
-## Workflow Preview (Placeholder)
-
-> **Recommended Screenshots to Add (`docs/screenshots/`)**:
-> - [ ] `intern-score-report.png`: Sample anonymized evaluation report showing re-weighted intern scoring (`>= 4.0` recommendation vs `< 3.5` grunt-work redline warning)
-> - [ ] `outreach-snippet.png`: Example auto-generated 120–150 Chinese character BOSS Zhipin / Nowcoder greeting message paired with A4 single-page `zh-minimal` resume output
+<!-- Workflow Preview — Recommended Screenshots to Add (docs/screenshots/):
+- [ ] intern-score-report.png: Sample anonymized evaluation report showing re-weighted intern scoring (`>= 4.0` recommendation vs `< 3.5` grunt-work redline warning)
+- [ ] outreach-snippet.png: Example auto-generated 120–150 Chinese character BOSS Zhipin / Nowcoder greeting message paired with A4 single-page `zh-minimal` resume output
+-->
 
 ## Why & Key Features
 

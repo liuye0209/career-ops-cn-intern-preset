@@ -9,11 +9,10 @@
 
 面向中国大陆技术实习生（软件研发 / AI 工程 / 工具链 / 全栈）的 [career-ops](https://github.com/career-ops-hq/career-ops) **零侵入 4 文件用户层预设配置**。不修改上游任何系统层脚本、模式定义或模板文件，使 `career-ops` 原生适配国内技术实习评分标准、国内招聘渠道核验习惯、A4 一页中文简历交付与 BOSS直聘 / 牛客开场白工作流。
 
-## 效果预览（待补充截图）
-
-> **建议补充的截图清单（`docs/screenshots/`）**：
-> - [ ] `intern-score-report.png`：脱敏后的岗位评估报告截图（展示实习生权重重加权高分推荐与 `< 3.5` 打杂红线劝退）
-> - [ ] `outreach-snippet.png`：A4 一页 `zh-minimal` 脱敏简历预览 + 自动生成的 120~150 字 BOSS直聘 / 牛客开场白示例
+<!-- 效果预览 — 建议补充的截图清单（docs/screenshots/）：
+- [ ] intern-score-report.png：脱敏后的岗位评估报告截图（展示实习生权重重加权高分推荐与 `< 3.5` 打杂红线劝退）
+- [ ] outreach-snippet.png：A4 一页 `zh-minimal` 脱敏简历预览 + 自动生成的 120~150 字 BOSS直聘 / 牛客开场白示例
+-->
 
 ## 核心痛点与规则摘要
 
